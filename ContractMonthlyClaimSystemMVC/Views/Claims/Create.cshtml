@@ -1,0 +1,80 @@
+﻿@model ContractMonthlyClaimSystemMVC.Models.Claim
+
+@{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<h2 class="mt-4 mb-3 text-center">Submit Claim</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+            @* anti-forgery token is added automatically by the form tag helper *@
+
+            <div class="mb-3">
+                <label asp-for="LecturerId" class="form-label">Lecturer Name / ID</label>
+                <input asp-for="LecturerId" class="form-control" />
+                <span asp-validation-for="LecturerId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="HoursWorked" class="form-label">Hours Worked</label>
+                <input asp-for="HoursWorked" class="form-control" id="HoursWorked" />
+                <span asp-validation-for="HoursWorked" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="HourlyRate" class="form-label">Hourly Rate (ZAR)</label>
+                <input asp-for="HourlyRate" class="form-control" id="HourlyRate" />
+                <span asp-validation-for="HourlyRate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Total Amount (ZAR)</label>
+                <input type="text" id="TotalAmount" class="form-control" readonly />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label">Additional Notes</label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="SupportingDocument" class="form-label">Supporting Document (pdf, docx, xlsx)</label>
+                <input type="file" name="SupportingDocument" class="form-control" accept=".pdf,.docx,.xlsx" />
+                <div class="form-text">Max 5 MB. Allowed: .pdf .docx .xlsx</div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="submit" class="btn btn-primary btn-lg">Submit Claim</button>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // auto-calc total as the user types
+        function calculateTotal() {
+            const hours = parseFloat($("#HoursWorked").val()) || 0;
+            const rate = parseFloat($("#HourlyRate").val()) || 0;
+            const total = hours * rate;
+            $("#TotalAmount").val(total.toFixed(2));
+        }
+
+        // bind inputs
+        $("#HoursWorked, #HourlyRate").on("input", calculateTotal);
+
+        // initial calc in case values are pre-filled
+        $(document).ready(function() {
+            calculateTotal();
+        });
+    </script>
+}
