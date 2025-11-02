@@ -13,7 +13,7 @@ namespace ContractMonthlyClaimSystemMVC.Controllers
         public ClaimsController(ApplicationDbContext context, IWebHostEnvironment environment)
         {
             _context = context;
-            _environment = environment;
+            _environment = environment; 
         }
         public IActionResult Create()
         {
